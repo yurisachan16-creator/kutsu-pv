@@ -1,0 +1,7 @@
+For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] Japanese 2D TV anime cut, keep the exact drawing style, linework, flat colors and lighting of the first frame. Limited 2D cel animation with small held poses between key drawings. Strictly no 3D render look, no CG smoothness, no morphing, no overly smooth interpolated motion. Begin in the composition of <Picture 1>. The red-haired girl stretches her open hand a little further toward the passing umbrellas; her fingers tremble slightly, then she slowly lowers her gaze while her hand stays out. The people with umbrellas keep walking past without stopping. Rain keeps falling. Complete the beat by 3.3 seconds and let the final state continue. One continuous shot with no cuts. No new people appear. Every object keeps its shape and nothing new appears.
+
+overall_soundscape: Steady night rain and passing footsteps.
+
+non_diegetic_music: N/A

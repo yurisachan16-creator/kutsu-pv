@@ -1,0 +1,7 @@
+For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] Japanese 2D TV anime cut, keep the exact drawing style, linework, flat colors and lighting of the first frame. Limited 2D cel animation with small held poses between key drawings. Strictly no 3D render look, no CG smoothness, no morphing, no overly smooth interpolated motion. Begin in the composition of <Picture 1>. The silver-haired maid gently lowers the green beret onto the red-haired girl's head and lets go; the red-haired girl's smile grows wider and her teary eyes shine. Complete the beat by 2.0 seconds and let the final state continue. One continuous shot with no cuts. No new people appear. Every object keeps its shape and nothing new appears.
+
+overall_soundscape: Quiet snowy morning.
+
+non_diegetic_music: N/A
