@@ -57,3 +57,15 @@ board/storyboard/build.py
 board/keyart/build.py
 review/prompt.md
 review/feedback/*.md
+scripts/upscale_hr_tiled.py
+scripts/hr_batch.py
+scripts/face_sweep.py
+scripts/s085_crop_up.py
+prompts/nai/board/ring_fix_gen.py
+prompts/nai/board/ring_fix/*.txt
+blender/h3_v2/run_list7.sh
+blender/h3_v2/run_list8.sh
+blender/h3_v2/run_list9.sh
+blender/h3_v2/run_list11.sh
+blender/h3_v2/run_list12.sh
+blender/h3_v2/hr_picks.json

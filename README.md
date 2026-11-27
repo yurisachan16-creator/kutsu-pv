@@ -8,7 +8,7 @@
 
 ## 成片规格
 
-- 6 分 17 秒，115 镜，24 fps；定稿 2560×1440，另有 3840×2160 版
+- 6 分 17 秒，115 镜，24 fps；定稿 3840×2160，另有 2560×1440 版
 - 分段动静：副歌 1、间奏 1、副歌 2 到终段共 70 镜是 AI 视频（人物会动），其余是插画加运镜，只在 4 个段落交界处切换
 - 竖排日文歌词，逐字卡拉 OK 式点亮（整句先半透明出现，唱到哪个字点亮哪个字）
 
@@ -20,7 +20,8 @@
 4. **超分**：Real-ESRGAN x4plus anime_6B（Mac GPU，半精度）。动画按 12 fps 取帧做一拍二，再超分合成 24 fps：[scripts/h3_post.py](scripts/h3_post.py)、[scripts/upscale_4k.py](scripts/upscale_4k.py)。
 5. **合成**：Remotion + 自写组件 [pv/src/Film2D.tsx](pv/src/Film2D.tsx)（关键帧运镜、按景别限制放大、雨雪花瓣光点、闪白、漏光转场、竖排卡拉 OK 歌词）。镜头表由 [scripts/film2d_full.py](scripts/film2d_full.py) 生成，渲染脚本 [scripts/render_film2d_v3.sh](scripts/render_film2d_v3.sh)（1440p）、[scripts/render_film2d_4k.sh](scripts/render_film2d_4k.sh)（4K）。
 6. **歌词时间**：逐字时间按假名音拍对齐（一个汉字可能唱两拍），用人声音高曲线抽查标记是否落在换音点上；工具见 [scripts/align_lyrics.py](scripts/align_lyrics.py)、[scripts/refine_lyrics.py](scripts/refine_lyrics.py)、[scripts/import_ext_timing.py](scripts/import_ext_timing.py)。
-7. **审片**：本地审片网页（[board/review/build.py](board/review/build.py) + [scripts/review_server.py](scripts/review_server.py)），逐镜点标签写意见，提交后自动返修。三轮反馈记录在 [review/feedback/](review/feedback/)。外部 AI 审片用 [scripts/review_run.sh](scripts/review_run.sh)。
+7. **4K 返修**：动画镜头改用 1920×1088 重新生成（[blender/h3_v2/run_list8.sh](blender/h3_v2/run_list8.sh)），分块超分到 4K（[scripts/upscale_hr_tiled.py](scripts/upscale_hr_tiled.py)、[scripts/hr_batch.py](scripts/hr_batch.py)）。用动漫人脸检测扫全片小脸（[scripts/face_sweep.py](scripts/face_sweep.py)）：4K 画面里脸宽不到约 200 像素时，H3 会把眼睛画成空心圈，超分救不回来，只能改构图（背影或推近半身，[prompts/nai/board/ring_fix_gen.py](prompts/nai/board/ring_fix_gen.py)）。H3 反复在画面两侧加前景树叶的镜头，取画面中间一半再拉长（[scripts/s085_crop_up.py](scripts/s085_crop_up.py)）。
+8. **审片**：本地审片网页（[board/review/build.py](board/review/build.py) + [scripts/review_server.py](scripts/review_server.py)），逐镜点标签写意见，提交后自动返修。三轮反馈记录在 [review/feedback/](review/feedback/)。外部 AI 审片用 [scripts/review_run.sh](scripts/review_run.sh)。
 
 整个流程由 Claude Code 编排执行。
 
